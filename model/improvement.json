@@ -1,0 +1,22 @@
+{
+  "selection_metric": "validation map50",
+  "baseline": 0.6117986339095335,
+  "candidate": 0.7418287843731194,
+  "selected": "candidate",
+  "baseline_architecture": "YOLOv8n",
+  "baseline_imgsz": 640,
+  "candidate_architecture": "YOLOv8s",
+  "candidate_imgsz": 416,
+  "baseline_operating_point": {
+    "confidence": 0.2,
+    "macro_f1": 0.6147668981482634
+  },
+  "candidate_operating_point": {
+    "confidence": 0.3,
+    "macro_f1": 0.7259387618288737
+  },
+  "minimum_map_gain": 0.03,
+  "minimum_f1_gain": 0.03,
+  "run_dir": "evidence",
+  "test_used_for_selection": false
+}

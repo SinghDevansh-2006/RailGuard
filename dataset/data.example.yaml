@@ -1,0 +1,10 @@
+# Reference only. Run model.prepare_rsd to generate the audited configuration.
+path: /absolute/path/to/RailGuard/dataset/rsd_yolo
+train: images/train
+val: images/val
+test: images/test
+nc: 3
+names: [spalling, wheel burn, squat]
+dataset_id: rsd-yolo-v1.0.0
+label_semantics: publisher_supplied
+source_sequence_metadata: false

@@ -1,0 +1,968 @@
+{
+  "date": "2026-12-16",
+  "checkpoint_sha256": "4b7a36b03c4421fc5d5670f1f6b6eef5e4933e6add5fb0baeb9985c6d193dd90",
+  "architecture": "YOLOv8s",
+  "purpose": "Small source-captioned external stress test; not an accuracy or external mAP benchmark",
+  "protocol": {
+    "external_source_selection": "18 source-captioned photos selected before predictions: 13 handbook photos, 4 RailTechnology photos, 1 Wikimedia photo. One separate out-of-scope crack challenge.",
+    "overlap_check": "64-bit dHash against all 4020 prepared RSD images, including horizontal-mirror/180-degree comparison; exclude distance <=5. No matches met exclusion rule. This heuristic does not establish complete source independence or rule out crops/transformed duplicates.",
+    "annotation_limit": "Publisher image/figure captions only; no independent expert bounding-box ground truth. Expected-class presence can include a box on the wrong location. Different labels may overlap visually (e.g. spalling within a squat). Do not interpret as strict accuracy.",
+    "selection": "Inference candidate selected on the 392-image validation split using maximum mAP50-95 subject to <=0.5-point regression in validation mAP50 and macro F1. The existing test set was not used to choose these settings.",
+    "deployment_rule": "Do not deploy a slower inference variant as an internet-photo improvement without an observed external benefit. Retain baseline if external caption matches do not improve.",
+    "training": "No weights or class labels changed. No additional training ran."
+  },
+  "validation_settings": [
+    {
+      "id": "baseline416",
+      "imgsz": 416,
+      "augment": false,
+      "map50": 0.7418287843731194,
+      "map50_95": 0.3441437293223973,
+      "precision": 0.718205623198512,
+      "recall": 0.734610719952014,
+      "operating_point": {
+        "confidence": 0.3,
+        "macro_f1": 0.7259384547597629
+      },
+      "speed": {
+        "preprocess": 0.2859500356342843,
+        "inference": 73.0696164894337,
+        "loss": 0.0002457572732890519,
+        "postprocess": 0.5532462655166307
+      },
+      "seconds": 47.18109607696533
+    },
+    {
+      "id": "larger640",
+      "imgsz": 640,
+      "augment": false,
+      "map50": 0.6988410393749948,
+      "map50_95": 0.3196586627139742,
+      "precision": 0.6879229864102515,
+      "recall": 0.6370249207368844,
+      "operating_point": {
+        "confidence": 0.3,
+        "macro_f1": 0.6614690391705058
+      },
+      "speed": {
+        "preprocess": 0.772360234526675,
+        "inference": 165.53797385703157,
+        "loss": 0.0002593645761834875,
+        "postprocess": 0.741941449131427
+      },
+      "seconds": 67.36280012130737
+    },
+    {
+      "id": "larger832",
+      "imgsz": 832,
+      "augment": false,
+      "map50": 0.5372796699785457,
+      "map50_95": 0.2128285219413359,
+      "precision": 0.5785230835249126,
+      "recall": 0.5713996834951462,
+      "operating_point": {
+        "confidence": 0.25,
+        "macro_f1": 0.572038436712802
+      },
+      "speed": {
+        "preprocess": 1.1371987682799287,
+        "inference": 252.3114077450781,
+        "loss": 0.0002475564394203224,
+        "postprocess": 1.0483666172854564
+      },
+      "seconds": 102.0415461063385
+    },
+    {
+      "id": "tta640",
+      "imgsz": 640,
+      "augment": true,
+      "map50": 0.7180501158070592,
+      "map50_95": 0.33764637263101155,
+      "precision": 0.7073812993251282,
+      "recall": 0.6709679973205408,
+      "operating_point": {
+        "confidence": 0.35,
+        "macro_f1": 0.6866012643546812
+      },
+      "speed": {
+        "preprocess": 0.9639748345112561,
+        "inference": 541.8206488012605,
+        "loss": 0.00036659919863509736,
+        "postprocess": 0.8276291460342876
+      },
+      "seconds": 215.19675016403198
+    },
+    {
+      "id": "tta416",
+      "imgsz": 416,
+      "augment": true,
+      "map50": 0.7510656214026618,
+      "map50_95": 0.35581000483367414,
+      "precision": 0.752528106842251,
+      "recall": 0.7059782043414753,
+      "operating_point": {
+        "confidence": 0.45,
+        "macro_f1": 0.726110882698288
+      },
+      "speed": {
+        "preprocess": 0.698875739804602,
+        "inference": 355.468412217083,
+        "loss": 0.00034012733447859637,
+        "postprocess": 0.6130922674670654
+      }
+    }
+  ],
+  "external_results": [
+    {
+      "settings": {
+        "id": "baseline416",
+        "imgsz": 416,
+        "augment": false,
+        "map50": 0.7418287843731194,
+        "map50_95": 0.3441437293223973,
+        "precision": 0.718205623198512,
+        "recall": 0.734610719952014,
+        "operating_point": {
+          "confidence": 0.3,
+          "macro_f1": 0.7259384547597629
+        },
+        "speed": {
+          "preprocess": 0.2859500356342843,
+          "inference": 73.0696164894337,
+          "loss": 0.0002457572732890519,
+          "postprocess": 0.5532462655166307
+        },
+        "seconds": 47.18109607696533
+      },
+      "summary": {
+        "id": "baseline416",
+        "imgsz": 416,
+        "augment": false,
+        "confidence": 0.3,
+        "n": 18,
+        "expected_class_present": 1,
+        "wrong_class_present": 4,
+        "no_detections": 13,
+        "healthy_on_known_defect": 0
+      },
+      "images": [
+        {
+          "id": "handbook_fig36",
+          "expected": [
+            "squat"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.7766051888465881,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 2.557586908340454
+        },
+        {
+          "id": "handbook_fig37",
+          "expected": [
+            "squat"
+          ],
+          "detections": [
+            {
+              "category": "spalling",
+              "confidence": 0.5185059905052185,
+              "box": [
+                218.44557189941406,
+                60.819664001464844,
+                287.0746154785156,
+                111.02796173095703
+              ]
+            },
+            {
+              "category": "spalling",
+              "confidence": 0.46828120946884155,
+              "box": [
+                185.2097625732422,
+                59.859519958496094,
+                287.34820556640625,
+                113.43704223632812
+              ]
+            }
+          ],
+          "expected_class_present": false,
+          "wrong_class_present": true,
+          "any_detection": true,
+          "screening": {
+            "label": "Defect detected",
+            "confidence": null,
+            "model_hash": null
+          },
+          "elapsed_s": 0.10307574272155762
+        },
+        {
+          "id": "handbook_fig38",
+          "expected": [
+            "squat"
+          ],
+          "detections": [
+            {
+              "category": "wheel burn",
+              "confidence": 0.5272930860519409,
+              "box": [
+                164.05020141601562,
+                55.156517028808594,
+                220.15130615234375,
+                135.3673858642578
+              ]
+            }
+          ],
+          "expected_class_present": false,
+          "wrong_class_present": true,
+          "any_detection": true,
+          "screening": {
+            "label": "Defect detected",
+            "confidence": null,
+            "model_hash": null
+          },
+          "elapsed_s": 0.09151792526245117
+        },
+        {
+          "id": "handbook_fig39",
+          "expected": [
+            "squat"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.7509291768074036,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.3910520076751709
+        },
+        {
+          "id": "handbook_fig41",
+          "expected": [
+            "squat"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.5664296746253967,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Non defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.2618260383605957
+        },
+        {
+          "id": "handbook_fig42",
+          "expected": [
+            "squat"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.725206196308136,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.24042391777038574
+        },
+        {
+          "id": "handbook_fig43",
+          "expected": [
+            "squat"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.574885368347168,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Non defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.21553802490234375
+        },
+        {
+          "id": "handbook_fig44",
+          "expected": [
+            "squat"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.5965908765792847,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.2587740421295166
+        },
+        {
+          "id": "handbook_fig75",
+          "expected": [
+            "wheel burn"
+          ],
+          "detections": [
+            {
+              "category": "wheel burn",
+              "confidence": 0.7133300304412842,
+              "box": [
+                217.8897705078125,
+                98.20269012451172,
+                287.4996032714844,
+                153.3588409423828
+              ]
+            }
+          ],
+          "expected_class_present": true,
+          "wrong_class_present": false,
+          "any_detection": true,
+          "screening": {
+            "label": "Defect detected",
+            "confidence": null,
+            "model_hash": null
+          },
+          "elapsed_s": 0.08444786071777344
+        },
+        {
+          "id": "handbook_fig76",
+          "expected": [
+            "wheel burn"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.5796581506729126,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.28582310676574707
+        },
+        {
+          "id": "handbook_fig77",
+          "expected": [
+            "wheel burn"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.5860350131988525,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.2772400379180908
+        },
+        {
+          "id": "handbook_fig78",
+          "expected": [
+            "wheel burn"
+          ],
+          "detections": [
+            {
+              "category": "squat",
+              "confidence": 0.6343855261802673,
+              "box": [
+                100.49972534179688,
+                77.81228637695312,
+                162.97154235839844,
+                116.55996704101562
+              ]
+            }
+          ],
+          "expected_class_present": false,
+          "wrong_class_present": true,
+          "any_detection": true,
+          "screening": {
+            "label": "Defect detected",
+            "confidence": null,
+            "model_hash": null
+          },
+          "elapsed_s": 0.07985520362854004
+        },
+        {
+          "id": "handbook_fig79",
+          "expected": [
+            "wheel burn"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.6634007096290588,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.24840784072875977
+        },
+        {
+          "id": "railtech_spall2",
+          "expected": [
+            "spalling"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.567097008228302,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.30314087867736816
+        },
+        {
+          "id": "railtech_spall3",
+          "expected": [
+            "spalling"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Defect suspected; type not localized",
+            "confidence": 0.8674943447113037,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.2414391040802002
+        },
+        {
+          "id": "railtech_spall4",
+          "expected": [
+            "spalling"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.7759608030319214,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.2827491760253906
+        },
+        {
+          "id": "railtech_spall6",
+          "expected": [
+            "spalling"
+          ],
+          "detections": [
+            {
+              "category": "squat",
+              "confidence": 0.6200193762779236,
+              "box": [
+                133.8443145751953,
+                93.951416015625,
+                173.49363708496094,
+                113.71932220458984
+              ]
+            }
+          ],
+          "expected_class_present": false,
+          "wrong_class_present": true,
+          "any_detection": true,
+          "screening": {
+            "label": "Defect detected",
+            "confidence": null,
+            "model_hash": null
+          },
+          "elapsed_s": 0.1152200698852539
+        },
+        {
+          "id": "commons_squat",
+          "expected": [
+            "squat"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.6792203187942505,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Non defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.22046780586242676
+        }
+      ]
+    },
+    {
+      "settings": {
+        "id": "tta416",
+        "imgsz": 416,
+        "augment": true,
+        "map50": 0.7510656214026618,
+        "map50_95": 0.35581000483367414,
+        "precision": 0.752528106842251,
+        "recall": 0.7059782043414753,
+        "operating_point": {
+          "confidence": 0.45,
+          "macro_f1": 0.726110882698288
+        },
+        "speed": {
+          "preprocess": 0.698875739804602,
+          "inference": 355.468412217083,
+          "loss": 0.00034012733447859637,
+          "postprocess": 0.6130922674670654
+        }
+      },
+      "summary": {
+        "id": "tta416",
+        "imgsz": 416,
+        "augment": true,
+        "confidence": 0.45,
+        "n": 18,
+        "expected_class_present": 1,
+        "wrong_class_present": 4,
+        "no_detections": 13,
+        "healthy_on_known_defect": 0
+      },
+      "images": [
+        {
+          "id": "handbook_fig36",
+          "expected": [
+            "squat"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.7766051888465881,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.387923002243042
+        },
+        {
+          "id": "handbook_fig37",
+          "expected": [
+            "squat"
+          ],
+          "detections": [
+            {
+              "category": "spalling",
+              "confidence": 0.5970707535743713,
+              "box": [
+                172.0609130859375,
+                60.65715026855469,
+                292.93499755859375,
+                112.51313018798828
+              ]
+            },
+            {
+              "category": "spalling",
+              "confidence": 0.5185059905052185,
+              "box": [
+                218.44557189941406,
+                60.819664001464844,
+                287.0746154785156,
+                111.02796173095703
+              ]
+            }
+          ],
+          "expected_class_present": false,
+          "wrong_class_present": true,
+          "any_detection": true,
+          "screening": {
+            "label": "Defect detected",
+            "confidence": null,
+            "model_hash": null
+          },
+          "elapsed_s": 0.22393083572387695
+        },
+        {
+          "id": "handbook_fig38",
+          "expected": [
+            "squat"
+          ],
+          "detections": [
+            {
+              "category": "wheel burn",
+              "confidence": 0.6154144406318665,
+              "box": [
+                161.57357788085938,
+                54.302085876464844,
+                221.1543426513672,
+                138.03457641601562
+              ]
+            }
+          ],
+          "expected_class_present": false,
+          "wrong_class_present": true,
+          "any_detection": true,
+          "screening": {
+            "label": "Defect detected",
+            "confidence": null,
+            "model_hash": null
+          },
+          "elapsed_s": 0.22848892211914062
+        },
+        {
+          "id": "handbook_fig39",
+          "expected": [
+            "squat"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.7509291768074036,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.38262009620666504
+        },
+        {
+          "id": "handbook_fig41",
+          "expected": [
+            "squat"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.5664296746253967,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Non defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.9122250080108643
+        },
+        {
+          "id": "handbook_fig42",
+          "expected": [
+            "squat"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.725206196308136,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.39383602142333984
+        },
+        {
+          "id": "handbook_fig43",
+          "expected": [
+            "squat"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.574885368347168,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Non defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.3448200225830078
+        },
+        {
+          "id": "handbook_fig44",
+          "expected": [
+            "squat"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.5965908765792847,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.3741800785064697
+        },
+        {
+          "id": "handbook_fig75",
+          "expected": [
+            "wheel burn"
+          ],
+          "detections": [
+            {
+              "category": "wheel burn",
+              "confidence": 0.7133300304412842,
+              "box": [
+                217.8897705078125,
+                98.20269012451172,
+                287.4996032714844,
+                153.3588409423828
+              ]
+            }
+          ],
+          "expected_class_present": true,
+          "wrong_class_present": false,
+          "any_detection": true,
+          "screening": {
+            "label": "Defect detected",
+            "confidence": null,
+            "model_hash": null
+          },
+          "elapsed_s": 0.21224021911621094
+        },
+        {
+          "id": "handbook_fig76",
+          "expected": [
+            "wheel burn"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.5796581506729126,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.343095064163208
+        },
+        {
+          "id": "handbook_fig77",
+          "expected": [
+            "wheel burn"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.5860350131988525,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.31275415420532227
+        },
+        {
+          "id": "handbook_fig78",
+          "expected": [
+            "wheel burn"
+          ],
+          "detections": [
+            {
+              "category": "squat",
+              "confidence": 0.6343855261802673,
+              "box": [
+                100.49972534179688,
+                77.81228637695312,
+                162.97154235839844,
+                116.55996704101562
+              ]
+            }
+          ],
+          "expected_class_present": false,
+          "wrong_class_present": true,
+          "any_detection": true,
+          "screening": {
+            "label": "Defect detected",
+            "confidence": null,
+            "model_hash": null
+          },
+          "elapsed_s": 0.16972804069519043
+        },
+        {
+          "id": "handbook_fig79",
+          "expected": [
+            "wheel burn"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.6634007096290588,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.3849639892578125
+        },
+        {
+          "id": "railtech_spall2",
+          "expected": [
+            "spalling"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.567097008228302,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.39371681213378906
+        },
+        {
+          "id": "railtech_spall3",
+          "expected": [
+            "spalling"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Defect suspected; type not localized",
+            "confidence": 0.8674943447113037,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.31213808059692383
+        },
+        {
+          "id": "railtech_spall4",
+          "expected": [
+            "spalling"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.7759608030319214,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.4563438892364502
+        },
+        {
+          "id": "railtech_spall6",
+          "expected": [
+            "spalling"
+          ],
+          "detections": [
+            {
+              "category": "squat",
+              "confidence": 0.6200193762779236,
+              "box": [
+                133.8443145751953,
+                93.951416015625,
+                173.49363708496094,
+                113.71932220458984
+              ]
+            }
+          ],
+          "expected_class_present": false,
+          "wrong_class_present": true,
+          "any_detection": true,
+          "screening": {
+            "label": "Defect detected",
+            "confidence": null,
+            "model_hash": null
+          },
+          "elapsed_s": 0.29091691970825195
+        },
+        {
+          "id": "commons_squat",
+          "expected": [
+            "squat"
+          ],
+          "detections": [],
+          "expected_class_present": false,
+          "wrong_class_present": false,
+          "any_detection": false,
+          "screening": {
+            "label": "Inconclusive; review required",
+            "confidence": 0.6792203187942505,
+            "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+            "source_class": "Non defective",
+            "note": "Image-level screening only; does not certify track safety."
+          },
+          "elapsed_s": 0.40703487396240234
+        }
+      ]
+    }
+  ],
+  "separate_crack_challenge": {
+    "source": "https://commons.wikimedia.org/wiki/File:Gauge_Corner_Cracking.png",
+    "expected": "Gauge corner cracking; outside the current detector label set",
+    "result": {
+      "detections": [],
+      "elapsed_ms": 2257.5670419901144,
+      "model_hash": "4b7a36b03c4421fc5d5670f1f6b6eef5e4933e6add5fb0baeb9985c6d193dd90",
+      "names": [
+        "spalling",
+        "wheel burn",
+        "squat"
+      ],
+      "screening": {
+        "label": "Inconclusive; review required",
+        "confidence": 0.5056061744689941,
+        "model_hash": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+        "source_class": "Non defective",
+        "note": "Image-level screening only; does not certify track safety."
+      },
+      "label_note": "Class names and ID order copied unchanged from RSD-YOLO v1.0.0 data.yaml: 0=spalling, 1=wheel burn, 2=squat."
+    }
+  },
+  "decision": "Keep existing 416, augmentation disabled, confidence 0.30. Larger resolutions reduce validation performance. TTA416 improves validation slightly but not the external caption match count and is much slower. No demonstrated internet-photo improvement was installed.",
+  "dataset_extension": "Add correctly documented crack/other-defect annotations and retrain a candidate. Check class semantics, partial annotations, source groups, negative-image coverage and duplicate leakage before combining sources. Never automatically equate Rail Surface Break with spalling or no detections with healthy."
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Railway Track fault Detection Resized (224 X 224)",
+  "publisher": "gpiosenka on Kaggle; original data Salman Ibne Eunus and collaborators",
+  "url": "https://www.kaggle.com/datasets/gpiosenka/railway-track-fault-detection-resized-224-x-224",
+  "version": 2,
+  "download_url": "https://www.kaggle.com/api/v1/datasets/download/gpiosenka/railway-track-fault-detection-resized-224-x-224?datasetVersionNumber=2",
+  "archive_sha256": "f7823a1f5b4bbfc2177b7dc5f355899f0556cd7afc4cd38bca9e19ea64da0164",
+  "archive_bytes": 13368115,
+  "names": [
+    "Defective",
+    "Non defective"
+  ],
+  "label_source": "rails.csv class index and labels, cross-checked with class directories",
+  "license": "CC BY-SA 4.0 per Kaggle catalog",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "Original labels/images retained; split placement regenerated with minute-block and dHash grouping. Image inputs resized/normalized for CNN training."
+}

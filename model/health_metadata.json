@@ -1,0 +1,76 @@
+{
+  "architecture": "MobileNetV3-small frozen ImageNet features + linear binary head",
+  "names": [
+    "Defective",
+    "Non defective"
+  ],
+  "source": "https://www.kaggle.com/datasets/gpiosenka/railway-track-fault-detection-resized-224-x-224",
+  "source_version": 2,
+  "source_archive_sha256": "f7823a1f5b4bbfc2177b7dc5f355899f0556cd7afc4cd38bca9e19ea64da0164",
+  "license": "CC BY-SA 4.0 per Kaggle catalog",
+  "checkpoint_sha256": "18bbb3d24ec5e238b5703b3fef3147ab789c1b3ad955375d5788f959d4e7bc6a",
+  "decision_threshold": 0.8,
+  "seed": 42,
+  "split_seed": 117,
+  "epochs_linear_head": 35,
+  "selected_by": "validation cross entropy",
+  "metrics": {
+    "train": {
+      "images": 267,
+      "accuracy": 0.8089887499809265,
+      "confusion_matrix_actual_rows": [
+        [
+          89,
+          42
+        ],
+        [
+          9,
+          127
+        ]
+      ],
+      "healthy_calls_at_0_8": 63,
+      "defective_called_healthy": 3,
+      "non_defective_images": 136
+    },
+    "val": {
+      "images": 62,
+      "accuracy": 0.7580645084381104,
+      "confusion_matrix_actual_rows": [
+        [
+          23,
+          8
+        ],
+        [
+          7,
+          24
+        ]
+      ],
+      "healthy_calls_at_0_8": 6,
+      "defective_called_healthy": 0,
+      "non_defective_images": 31
+    },
+    "test": {
+      "images": 55,
+      "accuracy": 0.7272727489471436,
+      "confusion_matrix_actual_rows": [
+        [
+          22,
+          8
+        ],
+        [
+          7,
+          18
+        ]
+      ],
+      "healthy_calls_at_0_8": 7,
+      "defective_called_healthy": 0,
+      "non_defective_images": 25
+    }
+  },
+  "limitations": [
+    "All non-defective source photos share one capture date. Generalization to new sites is not established.",
+    "Minute-block and visual-similarity grouping reduce detected overlap but do not prove site/sequence independence.",
+    "Dataset classes are image-level Defective/Non defective; no healthy bounding boxes or new defect types are claimed.",
+    "Softmax scores are uncalibrated. This prototype is not a safety certification."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "rsd-yolo-v1.0.0",
+  "name": "RSD-YOLO Rail Surface Defect Dataset",
+  "version": "v1.0.0",
+  "homepage": "https://github.com/camellia6497/RSD-YOLO-Dataset",
+  "release_page": "https://github.com/camellia6497/RSD-YOLO-Dataset/releases/tag/v1.0.0",
+  "archive_url": "https://github.com/camellia6497/RSD-YOLO-Dataset/releases/download/v1.0.0/RSD-YOLO-Dataset-v1.0.zip",
+  "archive_name": "RSD-YOLO-Dataset-v1.0.zip",
+  "archive_bytes": 129220979,
+  "archive_sha256": "64163ac9b276576c9f27656774257bf95c5f4cbfc9c38e264cd031aa3b1c4415",
+  "image_count": 4020,
+  "names": ["spalling", "wheel burn", "squat"],
+  "names_source": "data.yaml inside the downloaded release, independently matched to the publisher repository data.yaml and README class table",
+  "label_semantics": "publisher_supplied",
+  "license": "CC BY 4.0, as declared by the publisher",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "upstream_note": "Publisher states that images originate from a Roboflow dataset; the exact upstream version and recording/site IDs are not included in this release.",
+  "preparation_version": 1
+}

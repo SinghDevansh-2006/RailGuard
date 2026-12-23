@@ -1,0 +1,43 @@
+{
+  "task": "detect",
+  "architecture": "YOLOv8s",
+  "names": [
+    "spalling",
+    "wheel burn",
+    "squat"
+  ],
+  "dataset_id": "rsd-yolo-v1.0.0",
+  "label_semantics": "publisher_supplied",
+  "class_name_note": "Class names and ID order copied unchanged from RSD-YOLO v1.0.0 data.yaml: 0=spalling, 1=wheel burn, 2=squat.",
+  "checkpoint_sha256": "4b7a36b03c4421fc5d5670f1f6b6eef5e4933e6add5fb0baeb9985c6d193dd90",
+  "dataset_signature": "f904ee8527f8c2508c1fa03fa65fe682df631d8c5ffc9bf86cfd921bbdae54b9",
+  "dataset_yaml": "dataset/rsd_yolo/data.yaml",
+  "groups_file": null,
+  "created_utc": "2026-12-16T03:36:44.132741+00:00",
+  "imgsz": 416,
+  "seed": 42,
+  "epochs_requested": 32,
+  "batch": 4,
+  "device": "mps",
+  "freeze": 0,
+  "optimizer": "AdamW",
+  "lr0": 0.0003,
+  "cos_lr": true,
+  "patience": 8,
+  "initial_checkpoint_sha256": "4de0d132125d169ea9bc4bc986ea7d3505bf0f114a1f19deed9b1545773f98a0",
+  "validation_map50_95": 0.3441437880700853,
+  "validation_map50": 0.7418287843731194,
+  "recommended_confidence": 0.3,
+  "validation_operating_point": {
+    "confidence": 0.3,
+    "macro_f1": 0.7259387618288737
+  },
+  "pretrained_source": "previous railway checkpoint (originally COCO)",
+  "run_dir": "evidence",
+  "ultralytics": "8.3.221",
+  "torch": "2.15.0",
+  "python": "3.14.6",
+  "selection_split": "val",
+  "test_evaluated": true,
+  "test_evaluated_utc": "2026-12-16T07:38:25.371348+00:00"
+}

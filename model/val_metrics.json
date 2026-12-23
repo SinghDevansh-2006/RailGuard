@@ -1,0 +1,48 @@
+{
+  "split": "val",
+  "timestamp_utc": "2026-12-16T03:37:19.925670+00:00",
+  "dataset_id": "rsd-yolo-v1.0.0",
+  "checkpoint_sha256": "4b7a36b03c4421fc5d5670f1f6b6eef5e4933e6add5fb0baeb9985c6d193dd90",
+  "dataset_signature": "f904ee8527f8c2508c1fa03fa65fe682df631d8c5ffc9bf86cfd921bbdae54b9",
+  "precision": 0.7182061803730608,
+  "recall": 0.734610706986634,
+  "map50": 0.7418287843731194,
+  "map50_95": 0.3441437880700853,
+  "per_class": [
+    {
+      "category": "spalling",
+      "objects": 101,
+      "precision": 0.6738058701754962,
+      "recall": 0.7524752475247525,
+      "map50": 0.7292619051757764,
+      "map50_95": 0.3758993764725823
+    },
+    {
+      "category": "wheel burn",
+      "objects": 97,
+      "precision": 0.8080609815851945,
+      "recall": 0.7812537806516443,
+      "map50": 0.8171604610099082,
+      "map50_95": 0.36688406473129764
+    },
+    {
+      "category": "squat",
+      "objects": 194,
+      "precision": 0.6727516893584917,
+      "recall": 0.6701030927835051,
+      "map50": 0.6790639869336736,
+      "map50_95": 0.2896479230063757
+    }
+  ],
+  "speed_ms_per_image": {
+    "preprocess": 0.5060466810762739,
+    "inference": 2.358884976682911,
+    "loss": 0.00023757170960639736,
+    "postprocess": 6.806343956650009
+  },
+  "device": "mps",
+  "imgsz": 416,
+  "batch": 4,
+  "plots_dir": "evidence/validation",
+  "note": "P/R use Ultralytics F1 operating point; inference slider is separate. Timing excludes UI and storage."
+}
